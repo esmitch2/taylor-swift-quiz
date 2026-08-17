@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f4ef" />
+  <title>Taylor Swift Album Match</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Franklin:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="title-block">
+      <p class="eyebrow">A very serious music test</p>
+      <h1>Taylor Swift Album Match</h1>
+      <p class="subtitle">Match the two top songs to the album they belong to.</p>
+    </div>
+
+    <div class="header-controls" aria-label="Quiz controls">
+      <div class="mode-control">
+        <span class="control-label">Playback</span>
+        <div class="segmented" role="group" aria-label="Playback mode">
+          <button class="segment active" id="clipModeBtn" type="button" aria-pressed="true">15 sec clip</button>
+          <button class="segment" id="fullModeBtn" type="button" aria-pressed="false">Full song</button>
+        </div>
+      </div>
+      <button class="secondary-button" id="shuffleBtn" type="button" title="Shuffle the unplaced songs">Shuffle songs</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="album-section" aria-label="Albums">
+      <div class="section-heading">
+        <div>
+          <h2>Albums</h2>
+          <p>Drop a song into either slot. Order within an album doesn’t matter.</p>
+        </div>
+        <div class="progress-pill" id="progressPill" aria-live="polite">0 / 24 placed</div>
+      </div>
+      <div class="album-grid" id="albumGrid"></div>
+    </section>
+
+    <aside class="song-panel" aria-label="Song bank">
+      <div class="song-panel-inner">
+        <div class="song-panel-heading">
+          <div>
+            <h2>Song Bank</h2>
+          </div>
+          <span class="song-count" id="songCount">24</span>
+        </div>
+
+        <p class="panel-help" id="panelHelp">Drag a song to an album, or click a song and then click a slot.</p>
+
+        <div class="song-bank" id="songBank" aria-live="polite"></div>
+
+        <div class="grade-area">
+          <button class="grade-button" id="gradeBtn" type="button" disabled>Grade my matches</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="results-backdrop" id="resultsBackdrop" hidden>
+    <section class="results-card" role="dialog" aria-modal="true" aria-labelledby="resultsTitle">
+      <p class="eyebrow">Final score</p>
+      <div class="score-ring" id="scoreRing">
+        <strong id="scoreNumber">0</strong>
+        <span>/ 24</span>
+      </div>
+      <h2 id="resultsTitle">Results</h2>
+      <p id="resultsMessage"></p>
+      <button class="grade-button play-again-button" id="playAgainBtn" type="button">Play again</button>
+      <button class="text-button" id="reviewBtn" type="button">Review my answers</button>
+    </section>
+  </div>
+
+  <audio id="audioPlayer" preload="metadata"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
